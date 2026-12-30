@@ -56,3 +56,13 @@ I am learning Data Structures and Algorithms using C++.
 
 **Learning:** Always handle the all-negative array
 before applying the circular maximum formula.
+
+# My LeetCode Journey
+
+Learning Data Structures and Algorithms using C++.
+
+## Problems Solved
+
+| # | Problem | Topic | Difficulty | Date | Notes |
+|---|---|---|---|---|---|
+| 918 | Maximum Sum Circular Subarray | Array | Medium | 30 Dec 2026 | [Notes](0918-maximum-sum-circular-subarray/Notes.md) |
