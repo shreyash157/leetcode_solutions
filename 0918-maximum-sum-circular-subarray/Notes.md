@@ -33,12 +33,7 @@ can become zero, representing an empty subarray.
 
 An empty subarray is not allowed.
 
-## 5. Things to Revise
 
-- Kadane's Algorithm
-- Minimum Subarray Sum
-- Circular Subarray Logic
-- All-negative edge case
 ## 6. Mistakes / Initial Confusion
 
 - Initially, I was confused about how to traverse
@@ -46,10 +41,3 @@ An empty subarray is not allowed.
 - I was trying to handle circular traversal directly
   instead of finding the mathematical observation.
 
-## 7. Revision Checklist
-
-- [ ] Revise normal Kadane's Algorithm
-- [ ] Revise minimum Kadane's Algorithm
-- [ ] Understand circular subarray logic again
-- [ ] Remember the all-negative edge case
-- [ ] Solve without looking at the solution
