@@ -39,3 +39,17 @@ An empty subarray is not allowed.
 - Minimum Subarray Sum
 - Circular Subarray Logic
 - All-negative edge case
+## 6. Mistakes / Initial Confusion
+
+- Initially, I was confused about how to traverse
+  a circular array and when to terminate the loop.
+- I was trying to handle circular traversal directly
+  instead of finding the mathematical observation.
+
+## 7. Revision Checklist
+
+- [ ] Revise normal Kadane's Algorithm
+- [ ] Revise minimum Kadane's Algorithm
+- [ ] Understand circular subarray logic again
+- [ ] Remember the all-negative edge case
+- [ ] Solve without looking at the solution
