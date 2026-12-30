@@ -48,7 +48,7 @@ An empty subarray is not allowed.
 
 ## 7. Revision Checklist
 
-- [*] Revise normal Kadane's Algorithm
+- [ ] Revise normal Kadane's Algorithm
 - [ ] Revise minimum Kadane's Algorithm
 - [ ] Understand circular subarray logic again
 - [ ] Remember the all-negative edge case
