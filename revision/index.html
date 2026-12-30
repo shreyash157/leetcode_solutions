@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DSA Revision Tracker</title>
+  <style>
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #0d1117; color: #c9d1d9; padding: 24px; max-width: 1000px; margin: 0 auto; }
+    h1 { color: #f0f6fc; margin-bottom: 6px; }
+    p.sub { color: #8b949e; margin-top: 0; font-size: 14px; }
+    .add-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0; }
+    input, select, button {
+      background: #161b22; color: #c9d1d9; border: 1px solid #30363d;
+      padding: 8px 12px; border-radius: 6px; font-size: 14px;
+    }
+    input[type="text"] { flex: 1; min-width: 180px; }
+    button.add-btn { background: #238636; border-color: #2ea043; color: #fff; cursor: pointer; font-weight: 600; }
+    button.add-btn:hover { background: #2ea043; }
+    table { width: 100%; border-collapse: collapse; background: #161b22; border: 1px solid #30363d; border-radius: 8px; overflow: hidden; }
+    th, td { padding: 12px; text-align: center; border-bottom: 1px solid #21262d; font-size: 14px; }
+    th { background: #21262d; color: #f0f6fc; font-weight: 600; }
+    td:first-child, th:first-child { text-align: left; }
+    input[type="checkbox"] { width: 18px; height: 18px; accent-color: #2ea043; cursor: pointer; }
+    .status-group { display: inline-flex; gap: 8px; justify-content: center; }
+    .dot {
+      width: 22px; height: 22px; border-radius: 50%; cursor: pointer;
+      border: 2px solid #30363d; background: transparent; transition: 0.15s;
+    }
+    .dot.green { border-color: #2ea043; }
+    .dot.green.active { background: #2ea043; box-shadow: 0 0 8px rgba(46, 160, 67, 0.7); }
+    .dot.yellow { border-color: #d29922; }
+    .dot.yellow.active { background: #d29922; box-shadow: 0 0 8px rgba(210, 153, 34, 0.7); }
+    .dot.red { border-color: #f85149; }
+    .dot.red.active { background: #f85149; box-shadow: 0 0 8px rgba(248, 81, 73, 0.7); }
+    .del-btn { background: transparent; border: none; color: #8b949e; cursor: pointer; font-size: 16px; }
+    .del-btn:hover { color: #f85149; }
+    .row-done td:first-child { color: #8b949e; }
+  </style>
+</head>
+<body>
+  <h1>C++ DSA Revision Tracker</h1>
+  <p class="sub">Click checkboxes to tick off revisions. Click a status circle to fill its color. Everything saves automatically in your browser.</p>
+
+  <div class="add-bar">
+    <input type="text" id="probInput" placeholder="Problem name (e.g., Two Sum - 1)" />
+    <input type="text" id="topicInput" placeholder="Topic (e.g., Arrays)" />
+    <input type="date" id="dateInput" />
+    <button class="add-btn" onclick="addRow()">+ Add Problem</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Problem</th>
+        <th>Topic</th>
+        <th>Date Solved</th>
+        <th>D+1</th>
+        <th>D+3</th>
+        <th>D+7</th>
+        <th>D+30</th>
+        <th>Status</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+  </table>
+
+  <script>
+    const defaultData = [
+      { id: 1, name: "Best Time to Buy and Sell Stock (121)", topic: "Arrays", date: "", d1: false, d3: false, d7: false, d30: false, status: "" },
+      { id: 2, name: "Move Zeroes (283)", topic: "Two Pointers", date: "", d1: false, d3: false, d7: false, d30: false, status: "" },
+      { id: 3, name: "Contains Duplicate (217)", topic: "Hashing", date: "", d1: false, d3: false, d7: false, d30: false, status: "" }
+    ];
+
+    let rows = JSON.parse(localStorage.getItem("dsa_revision_rows")) || defaultData;
+
+    function save() {
+      localStorage.setItem("dsa_revision_rows", JSON.stringify(rows));
+    }
+
+    function render() {
+      const tbody = document.getElementById("tbody");
+      tbody.innerHTML = "";
+      rows.forEach((r, idx) => {
+        const tr = document.createElement("tr");
+        if (r.d1 && r.d3 && r.d7 && r.d30) tr.classList.add("row-done");
+        tr.innerHTML = `
+          <td>${r.name}</td>
+          <td>${r.topic}</td>
+          <td>${r.date || "-"}</td>
+          <td><input type="checkbox" ${r.d1 ? "checked" : ""} onchange="toggle(${idx}, 'd1')"></td>
+          <td><input type="checkbox" ${r.d3 ? "checked" : ""} onchange="toggle(${idx}, 'd3')"></td>
+          <td><input type="checkbox" ${r.d7 ? "checked" : ""} onchange="toggle(${idx}, 'd7')"></td>
+          <td><input type="checkbox" ${r.d30 ? "checked" : ""} onchange="toggle(${idx}, 'd30')"></td>
+          <td>
+            <div class="status-group">
+              <div class="dot green ${r.status === 'green' ? 'active' : ''}" title="Solved independently" onclick="setStatus(${idx}, 'green')"></div>
+              <div class="dot yellow ${r.status === 'yellow' ? 'active' : ''}" title="Needed a hint" onclick="setStatus(${idx}, 'yellow')"></div>
+              <div class="dot red ${r.status === 'red' ? 'active' : ''}" title="Couldn't solve" onclick="setStatus(${idx}, 'red')"></div>
+            </div>
+          </td>
+          <td><button class="del-btn" title="Delete" onclick="delRow(${idx})">✕</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function toggle(idx, key) {
+      rows[idx][key] = !rows[idx][key];
+      save(); render();
+    }
+
+    function setStatus(idx, color) {
+      rows[idx].status = rows[idx].status === color ? "" : color;
+      save(); render();
+    }
+
+    function addRow() {
+      const name = document.getElementById("probInput").value.trim();
+      const topic = document.getElementById("topicInput").value.trim() || "General";
+      const date = document.getElementById("dateInput").value;
+      if (!name) return;
+      rows.push({ id: Date.now(), name, topic, date, d1: false, d3: false, d7: false, d30: false, status: "" });
+      document.getElementById("probInput").value = "";
+      document.getElementById("topicInput").value = "";
+      save(); render();
+    }
+
+    function delRow(idx) {
+      rows.splice(idx, 1);
+      save(); render();
+    }
+
+    render();
+  </script>
+</body>
+</html>
